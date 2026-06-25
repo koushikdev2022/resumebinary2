@@ -1,0 +1,38 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "plan-2",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "plan_access",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "max_candidates", "type": "INT", "defaultValueNumeric": -1, "remarks": "-1 means unlimited" } },
+                { "column": { "name": "max_hiring_team_members", "type": "INT", "defaultValueNumeric": -1 } },
+                { "column": { "name": "max_job_application_links", "type": "INT", "defaultValueNumeric": -1 } },
+                { "column": { "name": "max_hiring_stages", "type": "INT", "defaultValueNumeric": -1 } },
+                { "column": { "name": "candidate_dashboard", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "assignment_to_recruiters", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "notes_interview_comments", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "resume_storage_gb", "type": "INT", "defaultValueNumeric": 1 } },
+                { "column": { "name": "candidate_video_intro", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "video_storage_gb", "type": "INT", "defaultValueNumeric": 1 } },
+                { "column": { "name": "video_availability_days", "type": "INT", "defaultValueNumeric": 30, "remarks": "-1 means permanent" } },
+                { "column": { "name": "max_emails", "type": "INT", "defaultValueNumeric": -1 } },
+                { "column": { "name": "email_limit_type", "type": "VARCHAR(20)", "defaultValue": "total", "remarks": "total or monthly" } },
+                { "column": { "name": "chrome_extension", "type": "TINYINT(1)", "defaultValueNumeric": 0 } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } },
+                { "column": { "name": "updated_at", "type": "TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

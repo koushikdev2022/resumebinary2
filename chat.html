@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Binary.so Chat Clone</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; display: flex; height: 100vh; margin: 0; background: #f0f2f5; }
+
+        /* Left Sidebar */
+        .sidebar { width: 300px; background: white; border-right: 1px solid #ddd; overflow-y: auto; display: flex; flex-direction: column; }
+        .sidebar-header { padding: 20px; background: #f8f9fa; border-bottom: 1px solid #ddd; font-weight: bold; font-size: 18px; }
+        .chat-item { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s; }
+        .chat-item:hover { background: #f9f9f9; }
+        .chat-item.active { background: #e6f2ff; border-left: 4px solid #007bff; }
+        .chat-item-name { font-weight: bold; font-size: 14px; color: #333; }
+        .chat-item-preview { font-size: 13px; color: #777; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Middle Chat Area */
+        .chat-area { flex: 1; display: flex; flex-direction: column; background: #f5f7fb; }
+        .chat-header { background: #fff; padding: 20px; border-bottom: 1px solid #ddd; font-weight: bold; font-size: 16px; min-height: 60px; display: flex; align-items: center; }
+
+        /* Messages Box */
+        .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .msg-bubble { max-width: 65%; padding: 12px 16px; border-radius: 12px; font-size: 14px; line-height: 1.5; position: relative; word-wrap: break-word; }
+        .CANDIDATE { background: white; align-self: flex-start; border: 1px solid #ddd; color: #333; border-bottom-left-radius: 2px; }
+        .SEND { background: #007bff; align-self: flex-end; color: white; border-bottom-right-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .time-stamp { display: block; font-size: 10px; margin-top: 5px; opacity: 0.7; text-align: right; }
+
+        /* Reply Box Area */
+        .reply-box { padding: 15px 20px; background: white; border-top: 1px solid #ddd; display: flex; gap: 10px; align-items: center; }
+        textarea { flex: 1; height: 50px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: none; font-family: inherit; font-size: 14px; }
+        textarea:focus { outline: none; border-color: #007bff; }
+        .send-btn { height: 50px; width: 80px; background: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; transition: background 0.2s; }
+        .send-btn:hover { background: #0056b3; }
+        .send-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* Login Overlay */
+        .login-box { position: absolute; top: 15px; right: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 100; border: 1px solid #eee; }
+        .login-box input { width: 60px; padding: 5px; text-align: center; border: 1px solid #ccc; border-radius: 4px; }
+        .login-box button { padding: 6px 12px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Inbox</div>
+    <div id="sidebarList" style="flex: 1; overflow-y: auto;">
+    </div>
+</div>
+
+<div class="chat-area">
+    <div class="chat-header" id="chatHeader">Select a candidate to view messages</div>
+
+    <div class="messages" id="messagesBox">
+    </div>
+
+    <div class="reply-box">
+        <textarea id="replyInput" placeholder="Type your message here... (Press Enter to send)" disabled onkeypress="handleKeyPress(event)"></textarea>
+        <button id="sendBtn" class="send-btn" onclick="sendMessage()" disabled>Send</button>
+    </div>
+</div>
+
+<div class="login-box">
+    Workspace ID: <input type="number" id="wsId" value="1">
+    <button onclick="initApp()">Connect</button>
+    <div id="connStatus" style="font-size: 12px; color: red; margin-top: 5px; text-align: right;">Disconnected</div>
+</div>
+
+<script>
+    // CHANGE TO PORT 8087 (Based on your backend logs)
+    const API_BASE = "http://localhost:8087/api/inbox/candidate";
+    const SOCKET_URL = "http://localhost:8087/ws-chat";
+
+    let stompClient = null;
+    let activeGroupId = null;
+    let activeCandidateEmail = null;
+    let activeFormId = null;
+    let sidebarData = [];
+
+    // 1. Initialize the app when "Connect" is clicked
+    async function initApp() {
+        const workspaceId = document.getElementById('wsId').value;
+
+        try {
+            const response = await fetch(`${API_BASE}/threads/${workspaceId}`);
+            const json = await response.json();
+
+            if (json.status) {
+                sidebarData = json.data;
+                renderSidebar();
+                connectSocket(workspaceId);
+            } else {
+                alert("Failed to load threads: " + json.message);
+            }
+        } catch (err) {
+            console.error("HTTP Fetch Error:", err);
+            alert("Could not connect to the backend API.");
+        }
+    }
+
+    // 2. Render the Left Sidebar
+    function renderSidebar() {
+        const sidebar = document.getElementById('sidebarList');
+        sidebar.innerHTML = '';
+
+        sidebarData.forEach(chat => {
+            const div = document.createElement('div');
+            div.className = `chat-item ${activeGroupId === chat.messageGroupId ? 'active' : ''}`;
+            div.onclick = () => loadHistory(chat);
+
+            const displayName = chat.candidateName ? chat.candidateName : chat.candidateEmail;
+            const previewText = chat.latestMessageContent || "No messages yet";
+
+            div.innerHTML = `
+                    <div class="chat-item-name">${displayName}</div>
+                    <div class="chat-item-preview">${previewText}</div>
+                `;
+            sidebar.appendChild(div);
+        });
+    }
+
+    // 3. Load the Middle Chat History when a candidate is clicked
+    async function loadHistory(chat) {
+        // Set tracking variables directly from the DTO
+        activeGroupId = chat.messageGroupId;
+        activeCandidateEmail = chat.candidateEmail;
+        activeFormId = chat.formId; // Now dynamically pulled from backend
+
+        const displayName = chat.candidateName ? chat.candidateName : chat.candidateEmail;
+        document.getElementById('chatHeader').innerText = displayName;
+
+        // Enable text input and send button
+        const input = document.getElementById('replyInput');
+        input.disabled = false;
+        document.getElementById('sendBtn').disabled = false;
+        input.focus();
+
+        renderSidebar(); // Refresh sidebar to highlight the active chat
+
+        try {
+            const response = await fetch(`${API_BASE}/history/${chat.messageGroupId}`);
+            const json = await response.json();
+
+            const msgBox = document.getElementById('messagesBox');
+            msgBox.innerHTML = ''; // Clear old messages
+
+            if (json.status && json.data) {
+                json.data.forEach(msg => appendMessage(msg));
+            }
+        } catch (err) {
+            console.error("History fetch error:", err);
+        }
+    }
+
+    // 4. Send the message to the backend via HTTP POST
+    async function sendMessage() {
+        const input = document.getElementById('replyInput');
+        const messageBody = input.value.trim();
+        const workspaceId = document.getElementById('wsId').value;
+
+        if (!messageBody || !activeCandidateEmail || !activeFormId) return;
+
+        // Prepare Payload
+        const payload = {
+            candidateEmail: activeCandidateEmail,
+            messageBody: messageBody,
+            workspaceId: parseInt(workspaceId),
+            formId: activeFormId
+        };
+
+        input.value = ''; // Clear UI immediately for better UX
+        input.focus();
+
+        try {
+            const response = await fetch(`${API_BASE}/reply`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            if(!result.status) {
+                alert("Error sending message: " + JSON.stringify(result.errors || result.message));
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Failed to reach server to send message.");
+        }
+    }
+
+    // Add Enter key support for the textarea
+    function handleKeyPress(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault(); // Stop newline creation
+            sendMessage();
+        }
+    }
+
+    // 5. Append a single message bubble to the middle screen
+    function appendMessage(msg) {
+        const msgBox = document.getElementById('messagesBox');
+        const div = document.createElement('div');
+
+        // Apply specific styling depending on who sent it
+        div.className = `msg-bubble ${msg.senderType}`;
+
+        // Format time (e.g., "10:30 AM")
+        const timeString = new Date(msg.sentAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+        div.innerHTML = `
+                ${msg.content}
+                <span class="time-stamp">${timeString}</span>
+            `;
+
+        msgBox.appendChild(div);
+        msgBox.scrollTop = msgBox.scrollHeight; // Auto-scroll to bottom
+    }
+
+    // 6. Connect the WebSocket
+    function connectSocket(workspaceId) {
+        if (stompClient !== null) {
+            stompClient.disconnect();
+        }
+
+        const socket = new SockJS(SOCKET_URL);
+        stompClient = Stomp.over(socket);
+        stompClient.debug = null; // Disable spammy console logs
+
+        stompClient.connect({}, function (frame) {
+            console.log('Socket Connected!');
+            const statusLabel = document.getElementById('connStatus');
+            statusLabel.innerText = 'Connected';
+            statusLabel.style.color = 'green';
+
+            // Subscribe to the specific workspace topic
+            stompClient.subscribe(`/topic/workspace/${workspaceId}`, function (message) {
+                const newMsg = JSON.parse(message.body);
+                handleIncomingSocketMessage(newMsg);
+            });
+        }, function(error) {
+            console.error("Socket error:", error);
+            document.getElementById('connStatus').innerText = 'Disconnected';
+            document.getElementById('connStatus').style.color = 'red';
+        });
+    }
+
+    // 7. Process real-time messages received from the backend
+    function handleIncomingSocketMessage(newMsg) {
+        // A. If the message belongs to the currently open chat, append it to the screen
+        if (activeGroupId === newMsg.messageGroupId) {
+            appendMessage(newMsg);
+        }
+
+        // B. Move the chat to the absolute TOP of the left sidebar array
+        const index = sidebarData.findIndex(c => c.messageGroupId === newMsg.messageGroupId);
+
+        if (index !== -1) {
+            const chatToMove = sidebarData.splice(index, 1)[0];
+            chatToMove.latestMessageContent = newMsg.content;
+            chatToMove.latestMessageTime = newMsg.sentAt;
+            sidebarData.unshift(chatToMove);
+        } else {
+            // Edge case: A brand new chat arrived that wasn't in our initial list
+            // We mock an InboxThreadDTO to inject into the sidebar dynamically
+            const newThread = {
+                messageGroupId: newMsg.messageGroupId,
+                workspaceId: newMsg.workspaceId,
+                formId: newMsg.formId || 1,
+                candidateEmail: "New Candidate", // Will require an API refresh to get real name
+                latestMessageContent: newMsg.content,
+                sentAt: newMsg.sentAt
+            };
+            sidebarData.unshift(newThread);
+        }
+
+        // Re-render the sidebar to visually show the change
+        renderSidebar();
+    }
+</script>
+</body>
+</html>

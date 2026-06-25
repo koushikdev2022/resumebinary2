@@ -1,0 +1,28 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "alter-timestamps-1",
+        "author": "binary",
+        "changes": [
+          {
+            "setColumnRemarks": {
+              "tableName": "message_groups",
+              "columnName": "created_at",
+              "columnDataType": "TIMESTAMP",
+              "remarks": "Timestamp when the conversation thread was first started"
+            }
+          },
+          {
+            "setColumnRemarks": {
+              "tableName": "message_groups",
+              "columnName": "updated_at",
+              "columnDataType": "TIMESTAMP",
+              "remarks": "Timestamp of the last message exchanged in this thread"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "cand-5",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "candidate_stage_history",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "submission_id", "type": "BIGINT" } },
+                { "column": { "name": "stage_id", "type": "BIGINT" } },
+                { "column": { "name": "changed_by", "type": "BIGINT"} },
+                { "column": { "name": "remarks", "type": "TEXT" } },
+                { "column": { "name": "changed_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

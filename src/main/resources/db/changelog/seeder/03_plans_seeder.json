@@ -1,0 +1,170 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "seed-plans-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "insert": {
+              "tableName": "plans",
+              "columns": [
+                { "column": { "name": "name", "value": "Free" } },
+                { "column": { "name": "code", "value": "free" } },
+                { "column": { "name": "price", "valueNumeric": 0.00 } },
+                { "column": { "name": "billing_cycle", "value": "monthly" } },
+                { "column": { "name": "currency", "value": "USD" } },
+                { "column": { "name": "description", "value": "Get started with basic hiring tools at no cost." } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "plans",
+              "columns": [
+                { "column": { "name": "name", "value": "Team" } },
+                { "column": { "name": "code", "value": "team" } },
+                { "column": { "name": "price", "valueNumeric": 39.00 } },
+                { "column": { "name": "billing_cycle", "value": "monthly" } },
+                { "column": { "name": "currency", "value": "USD" } },
+                { "column": { "name": "description", "value": "Best for growing teams with expanded hiring capacity." } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "plans",
+              "columns": [
+                { "column": { "name": "name", "value": "Business" } },
+                { "column": { "name": "code", "value": "business" } },
+                { "column": { "name": "price", "valueNumeric": 229.00 } },
+                { "column": { "name": "billing_cycle", "value": "monthly" } },
+                { "column": { "name": "currency", "value": "USD" } },
+                { "column": { "name": "description", "value": "Ideal for mid-size companies with advanced recruitment needs." } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "plans",
+              "columns": [
+                { "column": { "name": "name", "value": "Scale" } },
+                { "column": { "name": "code", "value": "scale" } },
+                { "column": { "name": "price", "valueNumeric": 449.00 } },
+                { "column": { "name": "billing_cycle", "value": "monthly" } },
+                { "column": { "name": "currency", "value": "USD" } },
+                { "column": { "name": "description", "value": "Enterprise-grade hiring with unlimited resources." } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "changeSet": {
+        "id": "seed-plan-access-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "insert": {
+              "tableName": "plan_access",
+              "columns": [
+                { "column": { "name": "plan_id", "valueComputed": "(SELECT id FROM plans WHERE code = 'free')" } },
+                { "column": { "name": "max_candidates", "valueNumeric": 600 } },
+                { "column": { "name": "max_hiring_team_members", "valueNumeric": 2 } },
+                { "column": { "name": "max_job_application_links", "valueNumeric": 5 } },
+                { "column": { "name": "max_hiring_stages", "valueNumeric": 3 } },
+                { "column": { "name": "candidate_dashboard", "valueNumeric": 1 } },
+                { "column": { "name": "assignment_to_recruiters", "valueNumeric": 1 } },
+                { "column": { "name": "notes_interview_comments", "valueNumeric": 1 } },
+                { "column": { "name": "resume_storage_gb", "valueNumeric": 1 } },
+                { "column": { "name": "candidate_video_intro", "valueNumeric": 1 } },
+                { "column": { "name": "video_storage_gb", "valueNumeric": 1 } },
+                { "column": { "name": "video_availability_days", "valueNumeric": 30 } },
+                { "column": { "name": "max_emails", "valueNumeric": 1000 } },
+                { "column": { "name": "email_limit_type", "value": "total" } },
+                { "column": { "name": "chrome_extension", "valueNumeric": 0 } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "plan_access",
+              "columns": [
+                { "column": { "name": "plan_id", "valueComputed": "(SELECT id FROM plans WHERE code = 'team')" } },
+                { "column": { "name": "max_candidates", "valueNumeric": -1 } },
+                { "column": { "name": "max_hiring_team_members", "valueNumeric": 10 } },
+                { "column": { "name": "max_job_application_links", "valueNumeric": 25 } },
+                { "column": { "name": "max_hiring_stages", "valueNumeric": -1 } },
+                { "column": { "name": "candidate_dashboard", "valueNumeric": 1 } },
+                { "column": { "name": "assignment_to_recruiters", "valueNumeric": 1 } },
+                { "column": { "name": "notes_interview_comments", "valueNumeric": 1 } },
+                { "column": { "name": "resume_storage_gb", "valueNumeric": 25 } },
+                { "column": { "name": "candidate_video_intro", "valueNumeric": 1 } },
+                { "column": { "name": "video_storage_gb", "valueNumeric": 25 } },
+                { "column": { "name": "video_availability_days", "valueNumeric": -1 } },
+                { "column": { "name": "max_emails", "valueNumeric": 10000 } },
+                { "column": { "name": "email_limit_type", "value": "monthly" } },
+                { "column": { "name": "chrome_extension", "valueNumeric": 1 } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "plan_access",
+              "columns": [
+                { "column": { "name": "plan_id", "valueComputed": "(SELECT id FROM plans WHERE code = 'business')" } },
+                { "column": { "name": "max_candidates", "valueNumeric": -1 } },
+                { "column": { "name": "max_hiring_team_members", "valueNumeric": 30 } },
+                { "column": { "name": "max_job_application_links", "valueNumeric": -1 } },
+                { "column": { "name": "max_hiring_stages", "valueNumeric": -1 } },
+                { "column": { "name": "candidate_dashboard", "valueNumeric": 1 } },
+                { "column": { "name": "assignment_to_recruiters", "valueNumeric": 1 } },
+                { "column": { "name": "notes_interview_comments", "valueNumeric": 1 } },
+                { "column": { "name": "resume_storage_gb", "valueNumeric": 100 } },
+                { "column": { "name": "candidate_video_intro", "valueNumeric": 1 } },
+                { "column": { "name": "video_storage_gb", "valueNumeric": 100 } },
+                { "column": { "name": "video_availability_days", "valueNumeric": -1 } },
+                { "column": { "name": "max_emails", "valueNumeric": 50000 } },
+                { "column": { "name": "email_limit_type", "value": "monthly" } },
+                { "column": { "name": "chrome_extension", "valueNumeric": 1 } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "plan_access",
+              "columns": [
+                { "column": { "name": "plan_id", "valueComputed": "(SELECT id FROM plans WHERE code = 'scale')" } },
+                { "column": { "name": "max_candidates", "valueNumeric": -1 } },
+                { "column": { "name": "max_hiring_team_members", "valueNumeric": -1 } },
+                { "column": { "name": "max_job_application_links", "valueNumeric": -1 } },
+                { "column": { "name": "max_hiring_stages", "valueNumeric": -1 } },
+                { "column": { "name": "candidate_dashboard", "valueNumeric": 1 } },
+                { "column": { "name": "assignment_to_recruiters", "valueNumeric": 1 } },
+                { "column": { "name": "notes_interview_comments", "valueNumeric": 1 } },
+                { "column": { "name": "resume_storage_gb", "valueNumeric": 200 } },
+                { "column": { "name": "candidate_video_intro", "valueNumeric": 1 } },
+                { "column": { "name": "video_storage_gb", "valueNumeric": 200 } },
+                { "column": { "name": "video_availability_days", "valueNumeric": -1 } },
+                { "column": { "name": "max_emails", "valueNumeric": 100000 } },
+                { "column": { "name": "email_limit_type", "value": "monthly" } },
+                { "column": { "name": "chrome_extension", "valueNumeric": 1 } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

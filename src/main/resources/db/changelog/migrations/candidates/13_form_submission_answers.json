@@ -1,0 +1,31 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "cand-3-answers-revised",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "form_submission_answers",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "submission_id", "type": "BIGINT", "constraints": { "nullable": false } } },
+                { "column": { "name": "field_id", "type": "BIGINT", "constraints": { "nullable": false } } },
+
+                { "column": { "name": "text_value", "type": "TEXT", "remarks": "Used for SHORT_TEXT, LONG_TEXT, EMAIL, PHONE, SELECT, RADIO, CHECKBOX, and MULTI_SELECT" } },
+                { "column": { "name": "number_value", "type": "DECIMAL(15,4)", "remarks": "Used for NUMBER types" } },
+                { "column": { "name": "date_value", "type": "DATETIME", "remarks": "Used for DATE types" } },
+                { "column": { "name": "image_url", "type": "VARCHAR(500)", "remarks": "Used specifically for image file uploads" } },
+                { "column": { "name": "video_url", "type": "VARCHAR(500)", "remarks": "Used specifically for video uploads" } },
+
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

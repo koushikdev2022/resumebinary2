@@ -1,0 +1,12 @@
+version: '3'
+services:
+  ngrok:
+    image: ngrok/ngrok:latest
+    restart: always
+    environment:
+      - NGROK_AUTHTOKEN=35KJxBjfS96gnVtHXUC7sXFeZy8_KhB59JCGqCpbDNgqkqFS
+    command:
+      - http
+      - host.docker.internal:8087
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

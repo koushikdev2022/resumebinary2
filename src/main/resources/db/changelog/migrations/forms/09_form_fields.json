@@ -1,0 +1,39 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "form-2",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "form_fields",
+              "columns": [
+                {
+                  "column": {
+                    "name": "id",
+                    "type": "BIGINT UNSIGNED",
+                    "autoIncrement": true,
+                    "constraints": { "primaryKey": true }
+                  }
+                },
+                { "column": { "name": "form_id", "type": "BIGINT" } },
+                { "column": { "name": "field_type_id", "type": "BIGINT" } },
+                { "column": { "name": "label", "type": "VARCHAR(255)", "constraints": { "nullable": false } } },
+                { "column": { "name": "placeholder", "type": "VARCHAR(255)" } },
+                { "column": { "name": "help_text", "type": "TEXT" } },
+                { "column": { "name": "is_required", "type": "TINYINT(1)", "defaultValueNumeric": 0 } },
+                { "column": { "name": "is_searchable", "type": "TINYINT(1)", "defaultValueNumeric": 0 } },
+                { "column": { "name": "sort_order", "type": "INT" } },
+                { "column": { "name": "status_id", "type": "BIGINT" } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

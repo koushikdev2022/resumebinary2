@@ -1,0 +1,30 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "core-3",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "workspaces",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "organization_id", "type": "BIGINT"} },
+                { "column": { "name": "name", "type": "VARCHAR(255)", "constraints": { "nullable": false } } },
+                { "column": { "name": "description", "type": "TEXT" } },
+                { "column": { "name": "public_url", "type": "VARCHAR(255)" } },
+                { "column": { "name": "status_id", "type": "BIGINT" } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_by", "type": "BIGINT" } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } },
+                { "column": { "name": "updated_at", "type": "TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

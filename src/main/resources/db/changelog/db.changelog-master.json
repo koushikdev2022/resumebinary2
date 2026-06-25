@@ -1,0 +1,45 @@
+{
+  "databaseChangeLog": [
+    { "include": { "file": "db/changelog/migrations/master/01_master_status.json" } },
+    { "include": { "file": "db/changelog/migrations/master/02_master_candidate_stage.json" } },
+    { "include": { "file": "db/changelog/migrations/master/03_master_form_field_type.json" } },
+    { "include": { "file": "db/changelog/migrations/master/04_master_user_role.json" } },
+
+    { "include": { "file": "db/changelog/migrations/core/05_organizations.json" } },
+    { "include": { "file": "db/changelog/migrations/core/06_users.json" } },
+    { "include": { "file": "db/changelog/migrations/core/07_workspaces.json" } },
+    { "include": { "file": "db/changelog/migrations/core/19_primary_organization_workspace_table.json" } },
+
+    { "include": { "file": "db/changelog/migrations/forms/08_forms.json" } },
+    { "include": { "file": "db/changelog/migrations/forms/09_form_fields.json" } },
+    { "include": { "file": "db/changelog/migrations/forms/10_form_field_options.json" } },
+
+    { "include": { "file": "db/changelog/migrations/candidates/11_candidates.json" } },
+    { "include": { "file": "db/changelog/migrations/candidates/12_form_submissions.json" } },
+    { "include": { "file": "db/changelog/migrations/candidates/13_form_submission_answers.json" } },
+    { "include": { "file": "db/changelog/migrations/candidates/14_candidate_files.json" } },
+    { "include": { "file": "db/changelog/migrations/candidates/15_candidate_stage_history.json" } },
+
+    { "include": { "file": "db/changelog/migrations/comms/16_email_templates.json" } },
+    { "include": { "file": "db/changelog/migrations/comms/17_candidate_email_logs.json" } },
+    { "include": { "file": "db/changelog/migrations/comms/18_user_workspace_table.json" } },
+    { "include": { "file": "db/changelog/seeder/01_user_role_seeder.json" } },
+    { "include": { "file": "db/changelog/seeder/02_fildtype_seeder.json" } },
+    { "include": { "file": "db/changelog/migrations/mail/01_mail_message_group_one.json" } },
+    { "include": { "file": "db/changelog/migrations/mail/02_mail_message.json" } },
+    { "include": { "file": "db/changelog/migrations/mail/03_add_column_message.json" } },
+    { "include": { "file": "db/changelog/migrations/mail/04_add_column_message_group.json" } },
+
+    { "include": { "file": "db/changelog/migrations/plans/20_plans.json" } },
+    { "include": { "file": "db/changelog/migrations/plans/21_plan_access.json" } },
+    { "include": { "file": "db/changelog/migrations/plans/22_subscriptions.json" } },
+    { "include": { "file": "db/changelog/migrations/plans/23_add_plan_id_to_plan_access.json" } },
+    { "include": { "file": "db/changelog/migrations/plans/24_add_org_plan_to_subscriptions.json" } },
+    { "include": { "file": "db/changelog/migrations/admin/26_suparadmin.json" } },
+
+    { "include": { "file": "db/changelog/migrations/forms/25_form_fields_add_image.json" } },
+    { "include": { "file": "db/changelog/migrations/forms/26_form_add_image.json" } },
+    { "include": { "file": "db/changelog/seeder/03_plans_seeder.json" } },
+    { "include": { "file": "db/changelog/seeder/04_superadmin_seeder.json" } }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "cand-4",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "candidate_files",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "candidate_id", "type": "BIGINT" } },
+                { "column": { "name": "submission_id", "type": "BIGINT"} },
+                { "column": { "name": "file_type_id", "type": "BIGINT" } },
+                { "column": { "name": "file_url", "type": "VARCHAR(500)" } },
+                { "column": { "name": "status_id", "type": "BIGINT" } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "uploaded_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

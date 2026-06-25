@@ -1,0 +1,27 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "plan-4",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "addColumn": {
+              "tableName": "plan_access",
+              "columns": [
+                {
+                  "column": {
+                    "name": "plan_id",
+                    "type": "BIGINT",
+                    "afterColumn": "id"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

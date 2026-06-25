@@ -1,0 +1,27 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "master-2",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "master_candidate_stage",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "name", "type": "VARCHAR(100)", "constraints": { "nullable": false } } },
+                { "column": { "name": "code", "type": "VARCHAR(50)", "constraints": { "nullable": false } } },
+                { "column": { "name": "sequence_order", "type": "INT", "constraints": { "nullable": false } } },
+                { "column": { "name": "is_system_default", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

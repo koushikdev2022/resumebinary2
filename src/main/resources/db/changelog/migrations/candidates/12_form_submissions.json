@@ -1,0 +1,28 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "cand-2",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "form_submissions",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "form_id", "type": "BIGINT" } },
+                { "column": { "name": "candidate_id", "type": "BIGINT" } },
+                { "column": { "name": "current_stage_id", "type": "BIGINT"} },
+                { "column": { "name": "ai_score", "type": "DECIMAL(5,2)" } },
+                { "column": { "name": "status_id", "type": "BIGINT"} },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "submitted_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

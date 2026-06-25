@@ -1,0 +1,47 @@
+{
+  "databaseChangeLog": [
+    {
+  "changeSet": {
+    "id": "master-3-seed-data",
+    "author": "binary",
+    "validCheckSum": "ANY",
+    "changes": [
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Short Text" } }, { "column": { "name": "code", "value": "SHORT_TEXT" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Long Text (Textarea)" } }, { "column": { "name": "code", "value": "LONG_TEXT" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Email Address" } }, { "column": { "name": "code", "value": "EMAIL" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Phone Number" } }, { "column": { "name": "code", "value": "PHONE" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Number" } }, { "column": { "name": "code", "value": "NUMBER" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Dropdown (Select)" } }, { "column": { "name": "code", "value": "SELECT" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Radio Button" } }, { "column": { "name": "code", "value": "RADIO" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Checkbox" } }, { "column": { "name": "code", "value": "CHECKBOX" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Multi-Select" } }, { "column": { "name": "code", "value": "MULTI_SELECT" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Date Picker" } }, { "column": { "name": "code", "value": "DATE" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "File Upload" } }, { "column": { "name": "code", "value": "FILE" } } ] }
+      },
+      {
+        "insert": { "tableName": "master_form_field_type", "columns": [ { "column": { "name": "name", "value": "Video Upload" } }, { "column": { "name": "code", "value": "VIDEO" } } ] }
+      }
+    ]
+  }
+}]}

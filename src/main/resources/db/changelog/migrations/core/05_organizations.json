@@ -1,0 +1,73 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "core-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "organizations",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "name", "type": "VARCHAR(255)", "constraints": { "nullable": false } } },
+                { "column": { "name": "email", "type": "VARCHAR(255)" } },
+                { "column": { "name": "logo_url", "type": "VARCHAR(500)" } },
+                {
+                  "column": {
+                    "name": "password",
+                    "type": "varchar(255)",
+                    "constraints": {
+                      "nullable": false
+                    }
+                  }
+                },
+                {
+                  "column": {
+                    "name": "mobile",
+                    "type": "varchar(20)"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "avatar",
+                    "type": "varchar(255)"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "otp",
+                    "type": "int"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "otp_expire",
+                    "type": "datetime"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "o_auth",
+                    "type": "varchar(255)"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "oauth_provider",
+                    "type": "varchar(255)"
+                  }
+                },
+                { "column": { "name": "status_id", "type": "BIGINT"} },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } },
+                { "column": { "name": "updated_at", "type": "TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

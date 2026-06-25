@@ -1,0 +1,29 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "comm-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "email_templates",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "workspace_id", "type": "BIGINT" } },
+                { "column": { "name": "title", "type": "VARCHAR(255)" } },
+                { "column": { "name": "subject", "type": "VARCHAR(255)" } },
+                { "column": { "name": "body", "type": "TEXT" } },
+                { "column": { "name": "status_id", "type": "BIGINT" } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_by", "type": "BIGINT" } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

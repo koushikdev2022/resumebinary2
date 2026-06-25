@@ -1,0 +1,43 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "seed-roles-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "insert": {
+              "tableName": "master_user_role",
+              "columns": [
+                { "column": { "name": "name", "value": "Admin" } },
+                { "column": { "name": "code", "value": "admin" } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "master_user_role",
+              "columns": [
+                { "column": { "name": "name", "value": "Member" } },
+                { "column": { "name": "code", "value": "member" } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          },
+          {
+            "insert": {
+              "tableName": "master_user_role",
+              "columns": [
+                { "column": { "name": "name", "value": "Guest" } },
+                { "column": { "name": "code", "value": "guest" } },
+                { "column": { "name": "is_active", "valueNumeric": 1 } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "plan-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "plans",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "name", "type": "VARCHAR(100)", "constraints": { "nullable": false } } },
+                { "column": { "name": "code", "type": "VARCHAR(50)", "constraints": { "nullable": false, "unique": true } } },
+                { "column": { "name": "price", "type": "DECIMAL(10,2)", "defaultValueNumeric": 0 } },
+                { "column": { "name": "billing_cycle", "type": "VARCHAR(20)", "defaultValue": "monthly" } },
+                { "column": { "name": "currency", "type": "VARCHAR(10)", "defaultValue": "USD" } },
+                { "column": { "name": "razorpay_plan_id", "type": "VARCHAR(100)" } },
+                { "column": { "name": "description", "type": "TEXT" } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } },
+                { "column": { "name": "updated_at", "type": "TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

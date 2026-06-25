@@ -1,0 +1,28 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "comm-2",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "candidate_email_logs",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "submission_id", "type": "BIGINT"} },
+                { "column": { "name": "template_id", "type": "BIGINT"} },
+                { "column": { "name": "sent_by", "type": "BIGINT" } },
+                { "column": { "name": "subject", "type": "VARCHAR(255)" } },
+                { "column": { "name": "body", "type": "TEXT" } },
+                { "column": { "name": "sent_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } },
+                { "column": { "name": "status_id", "type": "BIGINT"} }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "seed-superadmins-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "insert": {
+              "tableName": "superadmins",
+              "columns": [
+                {
+                  "column": {
+                    "name": "full_name",
+                    "value": "Super Admin"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "email",
+                    "value": "admin@binary.com"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "password",
+                    "value": "$2a$10$OWzIGyF8DmZ5Gp29GwHa2OO0TxX9UxSu2nEba0GDYRRXDiL0S7nVi"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "mobile",
+                    "value": "+1234567890"
+                  }
+                },
+                {
+                  "column": {
+                    "name": "status_id",
+                    "valueNumeric": 1
+                  }
+                },
+                {
+                  "column": {
+                    "name": "is_active",
+                    "valueNumeric": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "cand-1",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "candidates",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT UNSIGNED", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "organization_id", "type": "BIGINT"} },
+                { "column": { "name": "full_name", "type": "VARCHAR(255)" } },
+                { "column": { "name": "email", "type": "VARCHAR(255)" } },
+                { "column": { "name": "phone", "type": "VARCHAR(50)" } },
+                { "column": { "name": "linkedin_url", "type": "VARCHAR(500)" } },
+                { "column": { "name": "current_company", "type": "VARCHAR(255)" } },
+                { "column": { "name": "current_designation", "type": "VARCHAR(255)" } },
+                { "column": { "name": "status_id", "type": "BIGINT" } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } },
+                { "column": { "name": "updated_at", "type": "TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

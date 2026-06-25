@@ -1,0 +1,21 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "form-fields-add-image",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "addColumn": {
+              "tableName": "form_fields",
+              "columns": [
+                { "column": { "name": "image", "type": "VARCHAR(500)" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

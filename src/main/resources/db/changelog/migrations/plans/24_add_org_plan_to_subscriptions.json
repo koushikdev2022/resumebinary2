@@ -1,0 +1,41 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "plan-5",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "addColumn": {
+              "tableName": "subscriptions",
+              "columns": [
+                {
+                  "column": {
+                    "name": "organization_id",
+                    "type": "BIGINT",
+                    "afterColumn": "id"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "addColumn": {
+              "tableName": "subscriptions",
+              "columns": [
+                {
+                  "column": {
+                    "name": "plan_id",
+                    "type": "BIGINT",
+                    "afterColumn": "organization_id"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "databaseChangeLog": [
+    {
+      "changeSet": {
+        "id": "plan-3",
+        "author": "binary",
+        "validCheckSum": "ANY",
+        "changes": [
+          {
+            "createTable": {
+              "tableName": "subscriptions",
+              "columns": [
+                { "column": { "name": "id", "type": "BIGINT", "autoIncrement": true, "constraints": { "primaryKey": true } } },
+                { "column": { "name": "razorpay_subscription_id", "type": "VARCHAR(100)" } },
+                { "column": { "name": "razorpay_payment_id", "type": "VARCHAR(100)" } },
+                { "column": { "name": "razorpay_order_id", "type": "VARCHAR(100)" } },
+                { "column": { "name": "razorpay_signature", "type": "VARCHAR(255)" } },
+                { "column": { "name": "status", "type": "VARCHAR(50)", "defaultValue": "pending", "constraints": { "nullable": false } } },
+                { "column": { "name": "start_date", "type": "TIMESTAMP" } },
+                { "column": { "name": "end_date", "type": "TIMESTAMP" } },
+                { "column": { "name": "trial_end_date", "type": "TIMESTAMP" } },
+                { "column": { "name": "cancelled_at", "type": "TIMESTAMP" } },
+                { "column": { "name": "amount", "type": "DECIMAL(10,2)" } },
+                { "column": { "name": "currency", "type": "VARCHAR(10)", "defaultValue": "INR" } },
+                { "column": { "name": "is_active", "type": "TINYINT(1)", "defaultValueNumeric": 1 } },
+                { "column": { "name": "created_at", "type": "TIMESTAMP", "defaultValueComputed": "CURRENT_TIMESTAMP" } },
+                { "column": { "name": "updated_at", "type": "TIMESTAMP" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
